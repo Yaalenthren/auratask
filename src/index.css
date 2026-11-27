@@ -687,6 +687,18 @@ textarea {
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-lg);
 }
+/* Header tweaks for all screen sizes */
+.nav-links .btn-primary {
+  margin-left: 0.5rem;
+}
+
+.user-menu {
+  margin-left: 1rem;
+}
+
+.user-menu .btn-ghost {
+  color: var(--color-danger);
+}
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
@@ -703,12 +715,36 @@ textarea {
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
     flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
     padding: var(--space-4);
     box-shadow: var(--shadow-md);
   }
 
   .nav-links.open {
     display: flex;
+  }
+
+  /* each menu row spans the full width and is easy to tap */
+  .nav-link {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .nav-links .btn-primary {
+    display: flex;
+    width: 100%;
+    margin-left: 0;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  /* avatar on the left, logout on the right, separated by a line */
+  .user-menu {
+    margin-left: 0;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
   }
 
   .dashboard-split {
@@ -730,16 +766,4 @@ textarea {
   .form-card {
     padding: var(--space-5);
   }
-}
-
-.nav-links .btn-primary {
-  margin-left: 0.5rem;
-}
-
-.user-menu {
-  margin-left: 1rem;
-}
-
-.user-menu .btn-ghost {
-  color: var(--color-danger);
 }
