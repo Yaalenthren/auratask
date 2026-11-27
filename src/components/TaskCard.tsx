@@ -1,0 +1,53 @@
+import { Link } from "react-router-dom";
+import type { Task } from "../types/task";
+import PriorityBadge from "./PriorityBadge";
+import StatusBadge from "./StatusBadge";
+
+interface TaskCardProps {
+  task: Task;
+  onToggleDone?: (id: string) => void;
+}
+
+export default function TaskCard({ task, onToggleDone }: TaskCardProps) {
+  const isDone = task.status === "done";
+
+  return (
+    <article className="task-card">
+      <div className="task-left">
+        {onToggleDone && (
+          <input
+            type="checkbox"
+            className="task-checkbox"
+            checked={isDone}
+            onChange={() => onToggleDone(task.id)}
+            aria-label={`Mark "${task.title}" as ${isDone ? "not done" : "done"}`}
+          />
+        )}
+        <div className="task-content">
+          <Link
+            to={`/tasks/${task.id}`}
+            className={`task-title-link ${isDone ? "is-done" : ""}`}
+          >
+            {task.title}
+          </Link>
+          <div className="task-meta">
+            <PriorityBadge priority={task.priority} />
+            <StatusBadge status={task.status} />
+            <span>Due {task.dueDate}</span>
+            {task.tags.map((tag) => (
+              <span key={tag} className="category-pill">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="task-actions">
+        <Link to={`/tasks/${task.id}`} className="btn btn-secondary btn-sm">
+          View
+        </Link>
+      </div>
+    </article>
+  );
+}
