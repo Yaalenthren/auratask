@@ -1,22 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { Task } from "../types/task";
-import { mockTasks } from "../data/mockTasks";
+import { useTasks } from "../context/useTasks";
 import TaskCard from "../components/TaskCard";
 import EmptyState from "../components/EmptyState";
 
 export default function TasksPage() {
-  const [tasks, setTasks] = useState<Task[]>(mockTasks);
-
-  const handleToggleDone = (id: string) => {
-    setTasks((prev) =>
-      prev.map((t) =>
-        t.id === id
-          ? { ...t, status: t.status === "done" ? "todo" : "done" }
-          : t,
-      ),
-    );
-  };
+  const { tasks, toggleComplete } = useTasks();
 
   if (tasks.length === 0) {
     return (
@@ -33,7 +21,7 @@ export default function TasksPage() {
       <h1>Tasks</h1>
       <div className="task-list">
         {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} onToggleDone={handleToggleDone} />
+          <TaskCard key={task.id} task={task} onToggleDone={toggleComplete} />
         ))}
       </div>
     </section>
