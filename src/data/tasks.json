@@ -1,0 +1,116 @@
+[
+  {
+    "id": "1",
+    "title": "Finish Terraform module",
+    "description": "Refactor the VPC module and add outputs.",
+    "status": "in-progress",
+    "priority": "high",
+    "dueDate": "2026-12-02",
+    "createdAt": "2026-11-20",
+    "tags": ["devops", "aws"]
+  },
+  {
+    "id": "2",
+    "title": "Revise React hooks",
+    "status": "todo",
+    "priority": "medium",
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-11-21",
+    "tags": ["study"]
+  },
+  {
+    "id": "3",
+    "title": "Submit Applied AI plan",
+    "status": "done",
+    "priority": "low",
+    "dueDate": "2026-11-25",
+    "createdAt": "2026-11-18",
+    "tags": []
+  },
+  {
+    "id": "4",
+    "title": "Set up GitHub Actions workflow",
+    "description": "Add a CI job that runs lint and build on every push.",
+    "status": "todo",
+    "priority": "high",
+    "dueDate": "2026-12-05",
+    "createdAt": "2026-11-22",
+    "tags": ["devops", "ci"]
+  },
+  {
+    "id": "5",
+    "title": "Write README for AuraTask",
+    "description": "Setup steps, features, screenshots and reflection.",
+    "status": "todo",
+    "priority": "medium",
+    "dueDate": "2027-01-04",
+    "createdAt": "2026-11-23",
+    "tags": ["coursework"]
+  },
+  {
+    "id": "6",
+    "title": "Study for AWS SAA practice test",
+    "status": "in-progress",
+    "priority": "medium",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-11-24",
+    "tags": ["aws", "study"]
+  },
+  {
+    "id": "7",
+    "title": "Review pull request comments",
+    "description": "Respond to feedback on the ECS service changes.",
+    "status": "done",
+    "priority": "low",
+    "dueDate": "2026-11-27",
+    "createdAt": "2026-11-25",
+    "tags": ["devops"]
+  },
+  {
+    "id": "8",
+    "title": "Plan weekend lab session",
+    "status": "todo",
+    "priority": "low",
+    "dueDate": "2026-12-06",
+    "createdAt": "2026-11-25",
+    "tags": ["uni"]
+  },
+  {
+    "id": "9",
+    "title": "Fix failing Terraform plan",
+    "description": "State lock error on the staging workspace.",
+    "status": "in-progress",
+    "priority": "high",
+    "dueDate": "2026-11-30",
+    "createdAt": "2026-11-26",
+    "tags": ["devops", "aws", "urgent"]
+  },
+  {
+    "id": "10",
+    "title": "Prepare viva notes",
+    "description": "Summarise routing, state and forms decisions.",
+    "status": "todo",
+    "priority": "high",
+    "dueDate": "2026-12-20",
+    "createdAt": "2026-11-26",
+    "tags": ["coursework", "study"]
+  },
+  {
+    "id": "11",
+    "title": "Back up project files",
+    "status": "done",
+    "priority": "low",
+    "dueDate": "2026-11-28",
+    "createdAt": "2026-11-27",
+    "tags": []
+  },
+  {
+    "id": "12",
+    "title": "Book dentist appointment",
+    "status": "todo",
+    "priority": "medium",
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-11-28",
+    "tags": ["personal"]
+  }
+]

@@ -1,6 +1,7 @@
 import type { Task, TaskUpdate } from "../types/task";
 
 export type TaskAction =
+  | { type: "SET_TASKS"; payload: Task[] }
   | { type: "ADD_TASK"; payload: Task }
   | { type: "EDIT_TASK"; payload: { id: string; changes: TaskUpdate } }
   | { type: "DELETE_TASK"; payload: { id: string } }
@@ -8,6 +9,9 @@ export type TaskAction =
 
 export function taskReducer(state: Task[], action: TaskAction): Task[] {
   switch (action.type) {
+    case "SET_TASKS":
+      return action.payload;
+
     case "ADD_TASK":
       return [action.payload, ...state];
 

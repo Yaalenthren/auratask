@@ -8,6 +8,7 @@ import TaskDetailsPage from "./pages/TaskDetailsPage";
 import TaskFormPage from "./pages/TaskFormPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import TaskDataGate from "./components/TaskDataGate";
 
 export default function App() {
   // temporary: replaced by an auth context in the state lesson
@@ -31,11 +32,13 @@ export default function App() {
           <Route
             element={<ProtectedRoute isAuthenticated={currentUser !== null} />}
           >
-            <Route path="/" element={<DashboardPage />} />
-            <Route path="/tasks" element={<TasksPage />} />
-            <Route path="/tasks/new" element={<TaskFormPage />} />
-            <Route path="/tasks/:id" element={<TaskDetailsPage />} />
-            <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
+            <Route element={<TaskDataGate />}>
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/tasks" element={<TasksPage />} />
+              <Route path="/tasks/new" element={<TaskFormPage />} />
+              <Route path="/tasks/:id" element={<TaskDetailsPage />} />
+              <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
