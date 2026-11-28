@@ -5,12 +5,14 @@ import PriorityBadge from "../components/PriorityBadge";
 import StatusBadge from "../components/StatusBadge";
 import EmptyState from "../components/EmptyState";
 import ConfirmDialog from "../components/ConfirmDialog";
+import ErrorBanner from "../components/ErrorBanner";
 
 export default function TaskDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { getTaskById, deleteTask, toggleComplete } = useTasks();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const task = id ? getTaskById(id) : undefined;
 
@@ -30,9 +32,24 @@ export default function TaskDetailsPage() {
 
   const isDone = task.status === "done";
 
-  function handleDelete() {
-    deleteTask(task!.id);
-    navigate("/tasks");
+  async function handleDelete() {
+    setShowDeleteDialog(false);
+    setActionError(null);
+    try {
+      await deleteTask(task!.id);
+      navigate("/tasks");
+    } catch {
+      setActionError("Couldn't delete this task. Please try again.");
+    }
+  }
+
+  async function handleToggle() {
+    setActionError(null);
+    try {
+      await toggleComplete(task!.id);
+    } catch {
+      setActionError("Couldn't update this task. Please try again.");
+    }
   }
 
   return (
@@ -40,6 +57,13 @@ export default function TaskDetailsPage() {
       <Link to="/tasks" className="back-link">
         ← Back to all tasks
       </Link>
+
+      {actionError && (
+        <ErrorBanner
+          message={actionError}
+          onDismiss={() => setActionError(null)}
+        />
+      )}
 
       <article className="panel details-card">
         <div className="details-header">
@@ -88,7 +112,7 @@ export default function TaskDetailsPage() {
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            onClick={() => toggleComplete(task.id)}
+            onClick={handleToggle}
           >
             {isDone ? "Mark as unfinished" : "Mark as finished"}
           </button>

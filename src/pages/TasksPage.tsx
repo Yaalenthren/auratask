@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTasks } from "../context/useTasks";
+import ErrorBanner from "../components/ErrorBanner";
 import {
   PRIORITY_LABELS,
   STATUS_LABELS,
@@ -26,6 +27,7 @@ export default function TasksPage() {
   const { tasks, toggleComplete, deleteTask } = useTasks();
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
   const [filters, setFilters] = useState<TaskFilters>(DEFAULT_FILTERS);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   // Hooks must stay above the early return below.
   const visibleTasks = useMemo(
@@ -63,11 +65,26 @@ export default function TasksPage() {
     );
   }
 
-  function confirmDelete() {
-    if (taskToDelete) deleteTask(taskToDelete.id);
-    setTaskToDelete(null);
+  async function handleToggle(id: string) {
+    setActionError(null);
+    try {
+      await toggleComplete(id);
+    } catch {
+      setActionError("Couldn't update the task. Please try again.");
+    }
   }
 
+  async function confirmDelete() {
+    if (!taskToDelete) return;
+    const target = taskToDelete;
+    setTaskToDelete(null);
+    setActionError(null);
+    try {
+      await deleteTask(target.id);
+    } catch {
+      setActionError(`Couldn't delete "${target.title}". Please try again.`);
+    }
+  }
   return (
     <section>
       <div className="dashboard-header">
@@ -76,6 +93,13 @@ export default function TasksPage() {
           New task
         </Link>
       </div>
+
+      {actionError && (
+        <ErrorBanner
+          message={actionError}
+          onDismiss={() => setActionError(null)}
+        />
+      )}
 
       <div className="task-controls">
         <div className="search-input-wrap">
@@ -185,7 +209,7 @@ export default function TasksPage() {
             <TaskCard
               key={task.id}
               task={task}
-              onToggleDone={toggleComplete}
+              onToggleDone={handleToggle}
               onDelete={setTaskToDelete}
             />
           ))}

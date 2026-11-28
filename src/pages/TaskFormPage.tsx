@@ -4,6 +4,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTasks } from "../context/useTasks";
 import { PRIORITY_LABELS, STATUS_LABELS } from "../types/task";
 import type { TaskPriority, TaskStatus } from "../types/task";
+import EmptyState from "../components/EmptyState";
+import ErrorBanner from "../components/ErrorBanner";
 import {
   EMPTY_FORM,
   LIMITS,
@@ -30,19 +32,21 @@ function TaskForm({ taskId }: { taskId?: string }) {
     existingTask ? taskToFormValues(existingTask) : EMPTY_FORM,
   );
   const [errors, setErrors] = useState<TaskFormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Editing an id that doesn't exist (e.g. /tasks/999/edit)
   if (isEditing && !existingTask) {
     return (
-      <div className="empty-state">
-        <h2>Task not found</h2>
-        <p className="form-hint" style={{ marginBottom: "1rem" }}>
-          This task may have been deleted.
-        </p>
-        <Link to="/tasks" className="btn btn-primary">
-          Back to tasks
-        </Link>
-      </div>
+      <EmptyState
+        title="Task not found"
+        message="This task may have been deleted."
+        action={
+          <Link to="/tasks" className="btn btn-primary">
+            Back to all tasks
+          </Link>
+        }
+      />
     );
   }
 
@@ -59,20 +63,27 @@ function TaskForm({ taskId }: { taskId?: string }) {
     });
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); // stop the browser's full-page form submit
 
     const foundErrors = validateTaskForm(values, isEditing);
     setErrors(foundErrors);
     if (Object.keys(foundErrors).length > 0) return; // invalid: stay here
 
-    const input = toNewTaskInput(values);
-    if (taskId !== undefined) {
-      editTask(taskId, input);
-      navigate(`/tasks/${taskId}`);
-    } else {
-      addTask(input);
-      navigate("/tasks");
+    setSubmitError(null);
+    setIsSubmitting(true);
+    try {
+      const input = toNewTaskInput(values);
+      if (taskId !== undefined) {
+        await editTask(taskId, input);
+        navigate(`/tasks/${taskId}`);
+      } else {
+        await addTask(input);
+        navigate("/tasks");
+      }
+    } catch {
+      setSubmitError("We couldn't save your task. Please try again.");
+      setIsSubmitting(false);
     }
   }
 
@@ -216,12 +227,27 @@ function TaskForm({ taskId }: { taskId?: string }) {
           )}
         </div>
 
+        {submitError && (
+          <ErrorBanner
+            message={submitError}
+            onDismiss={() => setSubmitError(null)}
+          />
+        )}
+
         <div className="form-actions">
           <Link to={cancelTo} className="btn btn-secondary">
             Cancel
           </Link>
-          <button type="submit" className="btn btn-primary">
-            {isEditing ? "Save changes" : "Create task"}
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={isSubmitting}
+          >
+            {isSubmitting
+              ? "Saving…"
+              : isEditing
+                ? "Save changes"
+                : "Create task"}
           </button>
         </div>
       </form>

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import ErrorBoundary from "./ErrorBoundary";
 
 interface LayoutProps {
   user: string | null;
@@ -8,6 +9,7 @@ interface LayoutProps {
 
 export default function Layout({ user, onLogout }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
   const closeMenu = () => setMobileMenuOpen(false);
 
   return (
@@ -81,7 +83,9 @@ export default function Layout({ user, onLogout }: LayoutProps) {
       </header>
 
       <main className="main-content">
-        <Outlet />
+        <ErrorBoundary key={location.pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       <footer className="site-footer">
