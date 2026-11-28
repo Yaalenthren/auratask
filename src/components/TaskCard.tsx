@@ -6,9 +6,14 @@ import StatusBadge from "./StatusBadge";
 interface TaskCardProps {
   task: Task;
   onToggleDone?: (id: string) => void;
+  onDelete?: (task: Task) => void;
 }
 
-export default function TaskCard({ task, onToggleDone }: TaskCardProps) {
+export default function TaskCard({
+  task,
+  onToggleDone,
+  onDelete,
+}: TaskCardProps) {
   const isDone = task.status === "done";
 
   return (
@@ -44,9 +49,21 @@ export default function TaskCard({ task, onToggleDone }: TaskCardProps) {
       </div>
 
       <div className="task-actions">
-        <Link to={`/tasks/${task.id}`} className="btn btn-secondary btn-sm">
-          View
+        <Link
+          to={`/tasks/${task.id}/edit`}
+          className="btn btn-secondary btn-sm"
+        >
+          Edit
         </Link>
+        {onDelete && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm btn-delete"
+            onClick={() => onDelete(task)}
+          >
+            Delete
+          </button>
+        )}
       </div>
     </article>
   );
