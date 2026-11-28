@@ -1,11 +1,22 @@
-import { useCallback, useMemo, useReducer, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  type ReactNode,
+} from "react";
 import { mockTasks } from "../data/mockTasks";
 import type { NewTaskInput, TaskUpdate } from "../types/task";
+import { loadTasks, saveTasks } from "../utils/taskStorage";
 import { taskReducer } from "./taskReducer";
 import { TaskContext, type TaskContextValue } from "./taskContext";
 
 export default function TaskProvider({ children }: { children: ReactNode }) {
-  const [tasks, dispatch] = useReducer(taskReducer, mockTasks);
+  const [tasks, dispatch] = useReducer(taskReducer, mockTasks, loadTasks);
+
+  useEffect(() => {
+    saveTasks(tasks);
+  }, [tasks]);
 
   const addTask = useCallback((input: NewTaskInput) => {
     dispatch({

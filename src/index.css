@@ -538,6 +538,17 @@ textarea {
   align-items: center;
 }
 
+.filter-row .form-select {
+  width: auto;
+  flex: 1 1 150px;
+}
+
+.results-count {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
 .task-list {
   display: flex;
   flex-direction: column;
