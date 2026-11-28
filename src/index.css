@@ -663,6 +663,48 @@ textarea {
   font-size: 0.8125rem;
 }
 
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: var(--space-6);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.form-input.is-invalid:focus,
+.form-select.is-invalid:focus,
+.form-textarea.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.form-hint {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
 /* Skeletons */
 .skeleton {
   background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
@@ -704,6 +746,10 @@ textarea {
 @media (max-width: 768px) {
   .mobile-menu-toggle {
     display: block;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
   }
 
   .nav-links {
