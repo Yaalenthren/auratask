@@ -1,14 +1,12 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
 
-interface ProtectedRouteProps {
-  isAuthenticated: boolean;
-}
+export default function ProtectedRoute() {
+  const isAuthenticated = useAuthStore((s) => s.token !== null);
+  const location = useLocation();
 
-export default function ProtectedRoute({
-  isAuthenticated,
-}: ProtectedRouteProps) {
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
   return <Outlet />;
 }

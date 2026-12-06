@@ -1,3 +1,4 @@
+import { wait } from "../utils/wait";
 import type {
   NewTaskInput,
   Task,
@@ -26,10 +27,6 @@ function isTask(value: unknown): value is Task {
     typeof t.createdAt === "string" &&
     Array.isArray(t.tags)
   );
-}
-
-function wait(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export async function fetchTasks(): Promise<Task[]> {

@@ -1,17 +1,27 @@
 import { useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import ErrorBoundary from "./ErrorBoundary";
+import { useAuthStore } from "../store/authStore";
 
-interface LayoutProps {
-  user: string | null;
-  onLogout: () => void;
-}
-
-export default function Layout({ user, onLogout }: LayoutProps) {
+export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
   const closeMenu = () => setMobileMenuOpen(false);
 
+  function handleLogout() {
+    closeMenu();
+    logout();
+    navigate("/login", { replace: true });
+  }
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -65,11 +75,11 @@ export default function Layout({ user, onLogout }: LayoutProps) {
                   </Link>
                 </li>
                 <li className="user-menu">
-                  <div className="user-avatar" title={user}>
-                    {user.charAt(0).toUpperCase()}
+                  <div className="user-avatar" title={user.email}>
+                    {user.name.charAt(0).toUpperCase()}
                   </div>
                   <button
-                    onClick={onLogout}
+                    onClick={handleLogout}
                     className="btn btn-ghost btn-sm"
                     aria-label="Log out of account"
                   >
