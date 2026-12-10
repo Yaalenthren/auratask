@@ -916,6 +916,7 @@ textarea {
 @media (max-width: 768px) {
   .mobile-menu-toggle {
     display: block;
+    margin-left: auto;
   }
 
   .form-row {
