@@ -25,7 +25,7 @@ export default function TaskCard({
             className="task-checkbox"
             checked={isDone}
             onChange={() => onToggleDone(task.id)}
-            aria-label={`Mark "${task.title}" as ${isDone ? "not done" : "done"}`}
+            aria-label={`Mark "${task.title}" as done`}
           />
         )}
         <div className="task-content">
@@ -52,14 +52,17 @@ export default function TaskCard({
         <Link
           to={`/tasks/${task.id}/edit`}
           className="btn btn-secondary btn-sm"
+          aria-label={`Edit "${task.title}"`}
         >
           Edit
         </Link>
         {onDelete && (
+          // Delete button
           <button
             type="button"
             className="btn btn-ghost btn-sm btn-delete"
             onClick={() => onDelete(task)}
+            aria-label={`Delete "${task.title}"`}
           >
             Delete
           </button>
