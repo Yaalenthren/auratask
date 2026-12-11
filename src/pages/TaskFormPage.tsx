@@ -68,7 +68,10 @@ function TaskForm({ taskId }: { taskId?: string }) {
 
     const foundErrors = validateTaskForm(values, isEditing);
     setErrors(foundErrors);
-    if (Object.keys(foundErrors).length > 0) return; // invalid: stay here
+    if (Object.keys(foundErrors).length > 0) {
+      document.getElementById(Object.keys(foundErrors)[0])?.focus();
+      return; // invalid: stay here
+    }
 
     setSubmitError(null);
     setIsSubmitting(true);
@@ -107,6 +110,7 @@ function TaskForm({ taskId }: { taskId?: string }) {
             onChange={(e) => setField("title", e.target.value)}
             aria-invalid={errors.title ? true : undefined}
             aria-describedby={errors.title ? "title-error" : undefined}
+            aria-required="true"
           />
           {errors.title && (
             <p id="title-error" className="form-error" role="alert">
@@ -128,10 +132,15 @@ function TaskForm({ taskId }: { taskId?: string }) {
             onChange={(e) => setField("description", e.target.value)}
             aria-invalid={errors.description ? true : undefined}
             aria-describedby={
-              errors.description ? "description-error" : undefined
+              errors.description
+                ? "description-hint description-error"
+                : "description-hint"
             }
           />
           <p className="form-hint">
+            {values.description.length}/{LIMITS.descriptionMax}
+          </p>
+          <p id="description-hint" className="form-hint">
             {values.description.length}/{LIMITS.descriptionMax}
           </p>
           {errors.description && (
@@ -195,6 +204,7 @@ function TaskForm({ taskId }: { taskId?: string }) {
             onChange={(e) => setField("dueDate", e.target.value)}
             aria-invalid={errors.dueDate ? true : undefined}
             aria-describedby={errors.dueDate ? "dueDate-error" : undefined}
+            aria-required="true"
           />
           {errors.dueDate && (
             <p id="dueDate-error" className="form-error" role="alert">

@@ -42,7 +42,11 @@ export default function LoginPage() {
 
     const foundErrors = validateLoginForm(values);
     setErrors(foundErrors);
-    if (Object.keys(foundErrors).length > 0) return;
+    if (Object.keys(foundErrors).length > 0) {
+      // the error keys ("email", "password") match the input ids
+      document.getElementById(Object.keys(foundErrors)[0])?.focus();
+      return;
+    }
 
     setLoginError(null);
     setIsSubmitting(true);
