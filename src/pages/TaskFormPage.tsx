@@ -137,9 +137,7 @@ function TaskForm({ taskId }: { taskId?: string }) {
                 : "description-hint"
             }
           />
-          <p className="form-hint">
-            {values.description.length}/{LIMITS.descriptionMax}
-          </p>
+
           <p id="description-hint" className="form-hint">
             {values.description.length}/{LIMITS.descriptionMax}
           </p>
