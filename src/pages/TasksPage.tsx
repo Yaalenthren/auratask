@@ -105,6 +105,7 @@ export default function TasksPage() {
         <div className="search-input-wrap">
           <input
             type="search"
+            name="search"
             className="form-input"
             placeholder="Search by title, description or tag…"
             aria-label="Search tasks"
@@ -115,6 +116,7 @@ export default function TasksPage() {
 
         <div className="filter-row">
           <select
+            name="status"
             className="form-select"
             aria-label="Filter by status"
             value={filters.status}
@@ -129,6 +131,7 @@ export default function TasksPage() {
           </select>
 
           <select
+            name="priority"
             className="form-select"
             aria-label="Filter by priority"
             value={filters.priority}
@@ -145,6 +148,7 @@ export default function TasksPage() {
           </select>
 
           <select
+            name="tag"
             className="form-select"
             aria-label="Filter by tag"
             value={filters.tag}
@@ -159,6 +163,7 @@ export default function TasksPage() {
           </select>
 
           <select
+            name="sort"
             className="form-select"
             aria-label="Sort tasks"
             value={filters.sort}
