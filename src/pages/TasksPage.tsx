@@ -103,22 +103,28 @@ export default function TasksPage() {
 
       <div className="task-controls">
         <div className="search-input-wrap">
+          <label htmlFor="task-search" className="sr-only">
+            Search tasks
+          </label>
           <input
+            id="task-search"
             type="search"
             name="search"
             className="form-input"
             placeholder="Search by title, description or tag…"
-            aria-label="Search tasks"
             value={filters.query}
             onChange={(e) => update("query", e.target.value)}
           />
         </div>
 
         <div className="filter-row">
+          <label htmlFor="filter-status" className="sr-only">
+            Filter by status
+          </label>
           <select
+            id="filter-status"
             name="status"
             className="form-select"
-            aria-label="Filter by status"
             value={filters.status}
             onChange={(e) => update("status", e.target.value as StatusFilter)}
           >
@@ -130,10 +136,13 @@ export default function TasksPage() {
             ))}
           </select>
 
+          <label htmlFor="filter-priority" className="sr-only">
+            Filter by priority
+          </label>
           <select
+            id="filter-priority"
             name="priority"
             className="form-select"
-            aria-label="Filter by priority"
             value={filters.priority}
             onChange={(e) =>
               update("priority", e.target.value as PriorityFilter)
@@ -147,10 +156,13 @@ export default function TasksPage() {
             ))}
           </select>
 
+          <label htmlFor="filter-tag" className="sr-only">
+            Filter by tag
+          </label>
           <select
+            id="filter-tag"
             name="tag"
             className="form-select"
-            aria-label="Filter by tag"
             value={filters.tag}
             onChange={(e) => update("tag", e.target.value)}
           >
@@ -162,10 +174,13 @@ export default function TasksPage() {
             ))}
           </select>
 
+          <label htmlFor="sort-tasks" className="sr-only">
+            Sort tasks
+          </label>
           <select
+            id="sort-tasks"
             name="sort"
             className="form-select"
-            aria-label="Sort tasks"
             value={filters.sort}
             onChange={(e) => update("sort", e.target.value as SortKey)}
           >

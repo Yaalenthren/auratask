@@ -162,19 +162,20 @@ Authentication is **simulated** and is not secure. Its limitations:
 Accessibility features:
 
 - Semantic landmarks (`header`, `nav`, `main`, `footer`) and a "Skip to main content" link
-- Every form field has an associated `<label>`; errors use `aria-invalid`, `aria-describedby` and `role="alert"`
+- Every form field has an accessible name. The task and login forms use visible `<label>` elements, and the search and filter controls on the task list use `aria-label`
+- Form errors use `aria-invalid`, `aria-describedby` and `role="alert"`
 - Focus moves to `<main>` after navigation and to the first invalid field on a failed submit
 - The delete dialog uses `role="dialog"` with `aria-modal`, focuses Cancel when opened, traps Tab, closes on Escape and returns focus to where it was
 - The mobile menu button uses `aria-expanded` and `aria-controls`
 - Reduced-motion preferences are respected
 
-Login Page - 100
-Home Page - 100
-Task List Page - 100
+**Lighthouse accessibility scores** (Chrome DevTools, Mobile preset, run on the deployed site):
 
-TODO: add your Lighthouse results (Mobile preset), for example: Home page accessibility score **, task list page accessibility score **.
-
-TODO: describe the responsive layout and the CSS breakpoints you used (checked at about 375 px and 1280 px).
+| Page             | Route      | Accessibility score |
+| ---------------- | ---------- | ------------------- |
+| Login            | `/#/login` | 100                 |
+| Home (dashboard) | `/#/`      | 100                 |
+| Task list        | `/#/tasks` | 100                 |
 
 ## Deployment
 

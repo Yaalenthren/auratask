@@ -38,11 +38,14 @@
   --color-surface: #ffffff;
   --color-border: #e2e8f0;
   --color-border-subtle: #f1f5f9;
+  --color-border-strong: #cbd5e1;
   --color-text-primary: #0f172a;
   --color-text-secondary: #475569;
   --color-text-muted: #64748b;
   --color-danger: #e11d48;
   --color-danger-hover: #be123c;
+  --color-info: #0284c7;
+  --color-success: #059669;
 
   /* Typography */
   --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -305,9 +308,6 @@ textarea {
 
 .btn-danger:hover:not(:disabled) {
   background: var(--color-danger-hover);
-  --color-border-strong: #cbd5e1;
-  --color-info: #0284c7;
-  --color-success: #059669;
 }
 
 .btn-ghost {
@@ -647,8 +647,6 @@ textarea {
 }
 
 .task-checkbox {
-  width: 20px;
-  height: 20px;
   margin-top: 3px;
   cursor: pointer;
   accent-color: var(--color-primary);

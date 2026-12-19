@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import type { Task } from "../types/task";
 import PriorityBadge from "./PriorityBadge";
@@ -15,18 +16,25 @@ export default function TaskCard({
   onDelete,
 }: TaskCardProps) {
   const isDone = task.status === "done";
+  // useId gives every card its own unique id, even if two cards are on one page
+  const checkboxId = useId();
 
   return (
     <article className="task-card">
       <div className="task-left">
         {onToggleDone && (
-          <input
-            type="checkbox"
-            className="task-checkbox"
-            checked={isDone}
-            onChange={() => onToggleDone(task.id)}
-            aria-label={`Mark "${task.title}" as done`}
-          />
+          <>
+            <input
+              id={checkboxId}
+              type="checkbox"
+              className="task-checkbox"
+              checked={isDone}
+              onChange={() => onToggleDone(task.id)}
+            />
+            <label htmlFor={checkboxId} className="sr-only">
+              {`Mark "${task.title}" as done`}
+            </label>
+          </>
         )}
         <div className="task-content">
           <Link
