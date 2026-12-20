@@ -202,8 +202,6 @@ The site is deployed to GitHub Pages by a GitHub Actions workflow (`.github/work
 | Not-found page                    | `docs/screenshots/not-found.png`      |
 | Mobile view (about 375 px)        | `docs/screenshots/mobile.png`         |
 
-Example of how to embed one: `![Dashboard](docs/screenshots/dashboard.png)`
-
 ## Reflection
 
 I built AuraTask, a task manager where you log in, see a dashboard, and create, view, edit and delete tasks. I chose this domain because it is easy to understand, so I could focus on routing, forms, state, testing and deployment.
@@ -220,11 +218,12 @@ The login is only a simulation, so it is not secure. I kept the token in session
 
 Task changes reset on refresh because GitHub Pages cannot save to a JSON file, and the app shows a notice about this. With more time I would save changes in the browser, add token expiry, write tests for the pages, and improve the mobile layout.
 
+I used Claude and GitHub Copilot as learning and coding helpers, as set out in the declaration below, and I reviewed, tested and edited everything they produced.
+
 ## AI tools declaration
 
 I used Claude and GitHub Copilot as learning and coding helpers. Roughly 45% of the project (code, configuration and documentation) was influenced by AI, which I then reviewed, tested and edited myself.
 
 - Claude: planned the project step by step and explained each step; drafted the GitHub Actions deployment workflow and explained HashRouter and the Vite base path, drafted the README structure and the structure of the evidence document also checked my grammar.
-- GitHub Copilot: moved the task state from React Context to a Zustand store and updated its tests; fixed lint errors in a test file.
 
 I am responsible for all submitted work and can explain it.
