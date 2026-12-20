@@ -79,7 +79,7 @@ Tests use **Vitest** with **React Testing Library** in a **jsdom** environment. 
 
 | File                                 | Tests | What it covers                                                                                             |
 | ------------------------------------ | ----- | ---------------------------------------------------------------------------------------------------------- |
-| `store/taskStore.test.ts`            | 8     | task actions, immutable updates, and JSON loading and error state                                           |
+| `store/taskStore.test.ts`            | 8     | task actions, immutable updates, and JSON loading and error state                                          |
 | `utils/taskForm.test.ts`             | 8     | task form validation rules, tag parsing and form-to-input conversion                                       |
 | `utils/loginForm.test.ts`            | 3     | login validation rules                                                                                     |
 | `services/taskService.test.ts`       | 6     | fetching the JSON file (success, network error, HTTP error, invalid JSON, wrong shape) and creating a task |
@@ -191,8 +191,6 @@ The site is deployed to GitHub Pages by a GitHub Actions workflow (`.github/work
 
 ## Screenshots
 
-TODO: add screenshots to `docs/screenshots/` and link them here. Suggested set:
-
 | Page                              | File                                  |
 | --------------------------------- | ------------------------------------- |
 | Login (with validation error)     | `docs/screenshots/login.png`          |
@@ -208,27 +206,25 @@ Example of how to embed one: `![Dashboard](docs/screenshots/dashboard.png)`
 
 ## Reflection
 
-I built AuraTask, a task manager where you log in, see a dashboard, and create, view, edit and delete tasks. I chose the Personal Task Manager domain because it is easy to understand, so I could spend my time on the technical parts: routing, forms, state, testing and deployment.
+I built AuraTask, a task manager where you log in, see a dashboard, and create, view, edit and delete tasks. I chose this domain because it is easy to understand, so I could focus on routing, forms, state, testing and deployment.
 
-The hardest part was deploying to GitHub Pages. GitHub Pages only serves static files, so refreshing a page like /tasks/3 gave a 404 error with normal routing. I fixed this by switching to HashRouter and setting the Vite base path to /auratask/. I also built the URL of my JSON file from import.meta.env.BASE_URL, so the app can still find tasks.json after deployment.
+The hardest part was deploying to GitHub Pages. It only serves static files, so refreshing a page like /tasks/3 gave a 404 error with normal routing. I fixed this by switching to HashRouter and setting the Vite base path to /auratask/.
 
-Testing was another challenge. Fetching data and the fake delay made tests slow and hard to control. I replaced fetch with a fake one and removed the delay in the tests. This let me test every error case, like a network error or invalid JSON. The project now has 39 tests for the reducer, form validation, the data service, the login store, the protected route and two components.
+Testing was another challenge. Fetching data made tests slow and hard to control, so I replaced fetch with a fake and removed the delay. This let me test every error case, like a network error or invalid JSON. The project now has 42 tests for the task store, form validation, the data service, the login store, the protected route and two components.
 
-I learned a lot about accessibility. I added a skip link, a label on every field, focus on the first invalid field, and a delete dialog that keeps keyboard focus inside it. I also learned to check my own work. I found a character counter that showed twice, and I found old localStorage keys in my browser from an earlier version, so I searched my code to make sure nothing still used them.
+I learned a lot about accessibility. I added a skip link, a label on every field, focus on the first invalid field, and a delete dialog that keeps keyboard focus inside it. I also learned to check my own work, for example by searching my code for old localStorage keys.
 
-The login is only a simulation. The demo account is checked in the browser, so it is not secure. I kept the token in sessionStorage, which is cleared when the tab closes. But any script on the page can read it, so an XSS bug could steal it. In a real app, the server would set an HttpOnly cookie instead.
+Late in the project I moved the task list from React Context and a reducer into a Zustand store, so all global state uses one tool, and I rewrote the tests to match.
 
-Task changes reset when the page is refreshed, because GitHub Pages cannot save to a JSON file. The app shows a notice about this. With more time I would save changes in the browser, add token expiry, write tests for the pages, and improve the mobile layout further.
+The login is only a simulation, so it is not secure. I kept the token in sessionStorage, which is cleared when the tab closes, but any script on the page can read it, so an XSS bug could steal it. A real app would use an HttpOnly cookie set by the server.
 
-I used Claude as a learning helper, and I describe how in the AI declaration below.
+Task changes reset on refresh because GitHub Pages cannot save to a JSON file, and the app shows a notice about this. With more time I would save changes in the browser, add token expiry, write tests for the pages, and improve the mobile layout.
 
 ## AI tools declaration
 
-I used Claude as a learning and coding helper during this project.
+I used Claude and GitHub Copilot as learning and coding helpers. Roughly 45% of the project (code, configuration and documentation) was influenced by AI, which I then reviewed, tested and edited myself.
 
-What I used it for:
+- Claude: planned the project step by step and explained each step; drafted the GitHub Actions deployment workflow and explained HashRouter and the Vite base path, drafted the README structure and the structure of the evidence document also checked my grammar.
+- GitHub Copilot: moved the task state from React Context to a Zustand store and updated its tests; fixed lint errors in a test file.
 
-- Planning the project as step-by-step part, and explaining what each step is and why it is needed.
-- Drafting the GitHub Actions deployment workflow, and explaining HashRouter and the Vite base path for GitHub Pages.
-- Drafting the README structure.
-- To check my grammar.
+I am responsible for all submitted work and can explain it.
