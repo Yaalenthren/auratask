@@ -3,8 +3,7 @@ import { wait } from "../utils/wait";
 
 const SIMULATED_LATENCY_MS = 600;
 
-// Demo account for the simulation ONLY. Real credentials must never be
-// checked in client code, because anyone can read it in the browser.
+// Demo account for the simulation
 export const DEMO_CREDENTIALS = {
   email: "demo@auratask.app",
   password: "demo1234",
@@ -20,7 +19,7 @@ export async function login(
     email.trim().toLowerCase() === DEMO_CREDENTIALS.email &&
     password === DEMO_CREDENTIALS.password;
 
-  // Same message for a wrong email or a wrong password: don't reveal which.
+  // same message for a wrong email or a wrong password, don't reveal which
   if (!isValid) throw new Error("Incorrect email or password.");
 
   return {

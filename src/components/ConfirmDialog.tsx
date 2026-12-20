@@ -18,14 +18,15 @@ export default function ConfirmDialog({
   const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  // On open: remember the trigger, focus Cancel. On close: give focus back.
+  // on open the trigger, focus cancel, on close give focus back
   useEffect(() => {
     const trigger = document.activeElement as HTMLElement | null;
     cancelRef.current?.focus();
     return () => trigger?.focus();
   }, []);
 
-  // Escape closes; Tab / Shift+Tab stay inside the dialog
+  // escape closes
+  // Tab / Shift+Tab stay inside the dialog
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
