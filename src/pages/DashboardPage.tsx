@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { useTasks } from "../context/useTasks";
 import { useAuthStore } from "../store/authStore";
+import { useTaskStore } from "../store/taskStore";
 import StatCard from "../components/StatCard";
 import TaskPanel from "../components/TaskPanel";
 import { STATUS_LABELS } from "../types/task";
@@ -12,7 +12,7 @@ import {
 } from "../utils/taskStats";
 
 export default function DashboardPage() {
-  const { tasks } = useTasks();
+  const tasks = useTaskStore((state) => state.tasks);
   const firstName = useAuthStore((s) => s.user?.name.split(" ")[0]);
   const today = todayISO();
 

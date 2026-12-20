@@ -75,11 +75,11 @@ Log in with the demo account above.
 
 Tests use **Vitest** with **React Testing Library** in a **jsdom** environment. The configuration is the `test` block in `vite.config.ts` (`globals: true`, `environment: "jsdom"`) and the setup file `src/test/setup.ts`, which registers the jest-dom matchers. Run them with `npm test`.
 
-**39 tests in 8 files:**
+**42 tests in 8 files:**
 
 | File                                 | Tests | What it covers                                                                                             |
 | ------------------------------------ | ----- | ---------------------------------------------------------------------------------------------------------- |
-| `context/taskReducer.test.ts`        | 5     | add, edit, delete and toggle actions, and that state is not mutated                                        |
+| `store/taskStore.test.ts`            | 8     | task actions, immutable updates, and JSON loading and error state                                           |
 | `utils/taskForm.test.ts`             | 8     | task form validation rules, tag parsing and form-to-input conversion                                       |
 | `utils/loginForm.test.ts`            | 3     | login validation rules                                                                                     |
 | `services/taskService.test.ts`       | 6     | fetching the JSON file (success, network error, HTTP error, invalid JSON, wrong shape) and creating a task |
@@ -98,10 +98,9 @@ auratask/
 ├── public/data/tasks.json         # the JSON "server" data
 ├── src/
 │   ├── components/                # reusable UI and route guards
-│   ├── context/                   # task context, provider, reducer
+│   ├── store/                     # Zustand auth and task stores
 │   ├── pages/                     # one component per route
 │   ├── services/                  # taskService, authService (simulated API)
-│   ├── store/                     # Zustand auth store
 │   ├── types/                     # shared TypeScript types
 │   ├── utils/                     # form validation, date and wait helpers
 │   └── test/                      # test setup and shared fixtures

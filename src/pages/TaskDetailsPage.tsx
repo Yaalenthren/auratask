@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useTasks } from "../context/useTasks";
+import { useTaskStore } from "../store/taskStore";
 import PriorityBadge from "../components/PriorityBadge";
 import StatusBadge from "../components/StatusBadge";
 import EmptyState from "../components/EmptyState";
@@ -10,11 +10,13 @@ import ErrorBanner from "../components/ErrorBanner";
 export default function TaskDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { getTaskById, deleteTask, toggleComplete } = useTasks();
+  const task = useTaskStore((state) =>
+    id ? state.tasks.find((item) => item.id === id) : undefined,
+  );
+  const deleteTask = useTaskStore((state) => state.deleteTask);
+  const toggleComplete = useTaskStore((state) => state.toggleComplete);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
-
-  const task = id ? getTaskById(id) : undefined;
 
   if (!task) {
     return (

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useTasks } from "../context/useTasks";
+import { useTaskStore } from "../store/taskStore";
 import ErrorBanner from "../components/ErrorBanner";
 import {
   PRIORITY_LABELS,
@@ -24,7 +24,9 @@ import EmptyState from "../components/EmptyState";
 import ConfirmDialog from "../components/ConfirmDialog";
 
 export default function TasksPage() {
-  const { tasks, toggleComplete, deleteTask } = useTasks();
+  const tasks = useTaskStore((state) => state.tasks);
+  const toggleComplete = useTaskStore((state) => state.toggleComplete);
+  const deleteTask = useTaskStore((state) => state.deleteTask);
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
   const [filters, setFilters] = useState<TaskFilters>(DEFAULT_FILTERS);
   const [actionError, setActionError] = useState<string | null>(null);

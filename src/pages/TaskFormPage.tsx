@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useTasks } from "../context/useTasks";
+import { useTaskStore } from "../store/taskStore";
 import { PRIORITY_LABELS, STATUS_LABELS } from "../types/task";
 import type { TaskPriority, TaskStatus } from "../types/task";
 import EmptyState from "../components/EmptyState";
@@ -23,10 +23,13 @@ export default function TaskFormPage() {
 
 function TaskForm({ taskId }: { taskId?: string }) {
   const navigate = useNavigate();
-  const { addTask, editTask, getTaskById } = useTasks();
+  const existingTask = useTaskStore((state) =>
+    state.tasks.find((task) => task.id === taskId),
+  );
+  const addTask = useTaskStore((state) => state.addTask);
+  const updateTask = useTaskStore((state) => state.updateTask);
 
   const isEditing = taskId !== undefined;
-  const existingTask = isEditing ? getTaskById(taskId) : undefined;
 
   const [values, setValues] = useState<TaskFormValues>(
     existingTask ? taskToFormValues(existingTask) : EMPTY_FORM,
@@ -78,7 +81,7 @@ function TaskForm({ taskId }: { taskId?: string }) {
     try {
       const input = toNewTaskInput(values);
       if (taskId !== undefined) {
-        await editTask(taskId, input);
+        await updateTask(taskId, input);
         navigate(`/tasks/${taskId}`);
       } else {
         await addTask(input);

@@ -66,18 +66,17 @@ describe("fetchTasks", () => {
 
 describe("createTask", () => {
   it("keeps the input and adds an id and a createdAt date", async () => {
-    const {
-      id: _id,
-      createdAt: _createdAt,
-      ...input
-    } = makeTask({
+    const { id, createdAt, ...input } = makeTask({
       title: "Plan sprint",
+      createdAt: "2000-01-01",
     });
 
     const created = await createTask(input);
 
     expect(created.title).toBe("Plan sprint");
+    expect(created.id).not.toBe(id);
     expect(created.id).toEqual(expect.any(String));
+    expect(created.createdAt).not.toBe(createdAt);
     expect(created.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
