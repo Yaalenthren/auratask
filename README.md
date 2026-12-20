@@ -88,7 +88,7 @@ Tests use **Vitest** with **React Testing Library** in a **jsdom** environment. 
 | `components/TaskCard.test.tsx`       | 5     | rendering, links, and the optional checkbox and delete callbacks                                           |
 | `components/ConfirmDialog.test.tsx`  | 6     | dialog semantics, initial focus, buttons, Escape, backdrop click and the focus trap                        |
 
-The simulated network delay is replaced with an instant promise in the service and store tests, and `fetch` is replaced with a fake so each failure path can be triggered on demand.
+The simulated network delay is replaced with an instant promise in the service and store tests. Service tests replace `fetch` with a fake so each failure path can be triggered on demand; store tests mock the `taskService` methods (including `fetchTasks`) so they make no real network calls.
 
 ## Project structure
 
